@@ -5,7 +5,7 @@ metadata:
 spec:
   selector:
     app: canary-app
-  type: {{ .Values.service.type }}
+  type: NodePort
   ports:
     - port: {{ .Values.service.port }}
       targetPort: {{ .Values.service.port }}
