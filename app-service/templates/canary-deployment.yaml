@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: canary-app-canary
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: canary-app
+      version: canary
+  template:
+    metadata:
+      labels:
+        app: canary-app
+        version: canary
+    spec:
+      containers:
+        - name: canary-app
+          image: "{{ .Values.image.repository }}:{{ .Values.canary.tag }}"
+          portS:
+            - containerPort: {{ .Values.service.port }}
+          env:
+            - name: PORT
+              value: {{ .Values.env.port | quote }}
